@@ -1,0 +1,249 @@
+<Page x:Class="Zenergy.Template.Views.Pages.MOM_ManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Zenergy.Template.Views.Pages"      
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      Title="DashboardPage">
+    <Page.Resources>
+        <Style TargetType="Border">
+            <Setter Property="BorderBrush" Value="#d4e2f4"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Margin" Value="2"/>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition  Height="*"/>
+        </Grid.RowDefinitions>
+        <Border>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="Margin" Value="0,15,0,0"/>
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="FontFamily" Value="微软雅黑"/>
+                        <Setter Property="Opacity" Value="0.5"/>
+                    </Style>
+                    <Style TargetType="TextBlock" x:Key="TextBlock">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="FontFamily" Value="微软雅黑"/>
+                        <Setter Property="Text" Value="{Binding Path=Content,RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Margin" Value="3"/>
+                    </Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+
+                    </Style>
+                    <Style TargetType="ui:SymbolIcon" x:Key="NavIconStyle">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="FontSize" Value="40"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                    </Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="2,0,2,0"/>
+                        <Setter Property="CommandParameter" Value="{Binding Path=Content,RelativeSource={RelativeSource Mode=Self}}"/>
+
+                    </Style>
+                    <Style TargetType="GridSplitter">
+                        <Setter Property="ShowsPreview" Value="True"/>
+                        <Setter Property="BorderBrush" Value="Gray"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="Height" Value="70"/>
+                    </Style>
+                </StackPanel.Resources>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Command="{Binding ViewModel.PageSwitchCommand}" Content="主界面"
+                            
+                            >
+                        <Button.Template>
+                            <ControlTemplate >
+                                <StackPanel>
+                                    <ui:SymbolIcon  Symbol="Home24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Grid.Column="1" Command="{Binding ViewModel.PageSwitchCommand}" Content="主界面(极卷)">
+                        <Button.Template>
+                            <ControlTemplate >
+                                <StackPanel>
+                                    <ui:SymbolIcon  Symbol="Home24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Grid.Column="2" Command="{Binding ViewModel.PageSwitchCommand}" Content="数据统计">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="ChartMultiple24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="MOM主界面"/>
+                </Grid>
+                <GridSplitter />
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Command="{Binding ViewModel.PageSwitchCommand}" Content="实时日志">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="Document24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock  Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Grid.Column="1"  Content="历史日志" Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="History24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock  Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="MOM日志"/>
+                </Grid>
+                <GridSplitter/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="MOM-->PC" Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="ArrowDown24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock   Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Grid.Column="1"  Content="PC-->MOM" Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="ArrowUp24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock  Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="工艺参数"/>
+                </Grid>
+                <GridSplitter/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="MOM->PC" Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="ArrowDown24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock   Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Grid.Column="1" Content="PC->MOM" Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="ArrowUp24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock  Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="设备控制"/>
+                </Grid>
+                <GridSplitter/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0"  Content="MOM参数"  Command="{Binding ViewModel.PageSwitchCommand}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <ui:SymbolIcon Symbol="Settings24" Style="{StaticResource NavIconStyle}"/>
+                                    <TextBlock Style="{StaticResource TextBlock}"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="1" Text="MOM参数设置"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Row="1" Margin="10,0,10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" HorizontalAlignment="Center" Text="{Binding ViewModel.CurrentPageName}" FontSize="20" Margin="10,0,0,0" FontWeight="Bold"/>
+                <Button Grid.Column="2" Command="{Binding ViewModel.PageSwitchCommand}" CommandParameter="{Binding Path=Content,RelativeSource={RelativeSource Mode=Self}}" HorizontalAlignment="Right" Content="联机参数" Background="#4874cb" 
+                        Visibility="{Binding ViewModel.Visibility}"/>
+            </Grid>
+            <GridSplitter Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=StackPanel,Mode=FindAncestor}}" HorizontalAlignment="Center" Height="2" Background="Gray" Margin="0,10,0,10"/>
+        </StackPanel>
+        <Frame Grid.Row="2" Content="{Binding ViewModel.CurrentPage}"
+                              NavigationUIVisibility="Hidden"
+                                Background="Transparent"
+           HorizontalContentAlignment="Stretch"
+           VerticalContentAlignment="Stretch"/>
+
+    </Grid>
+</Page>

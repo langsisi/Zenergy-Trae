@@ -1,0 +1,25 @@
+<Page x:Class="Zenergy.Template.Views.Pages.MOM_DataStatisticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Zenergy.Template.Views.Pages"      
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      Title="DashboardPage">
+    <DataGrid>
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="记录时间"/>
+            <DataGridTextColumn Header="班次"/>
+            <DataGridTextColumn Header="极卷号"/>
+            <DataGridTextColumn Header="操作员"/>
+            <DataGridComboBoxColumn Header="工单号" />
+            <DataGridTextColumn Header="箔材编码"/>
+            <DataGridTextColumn Header="产出数量"/>
+            <DataGridTextColumn Header="开始时间"/>
+            <DataGridTextColumn Header="结束时间"/>
+            <DataGridTextColumn Header="MOM上传结果"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</Page>

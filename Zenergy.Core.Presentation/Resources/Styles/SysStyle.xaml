@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:controls="clr-namespace:Zenergy.Core.Presentation.Controls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                    xmlns:converter="clr-namespace:Zenergy.Core.Presentation.Converters">
+    <!--系统主题色-->
+    <LinearGradientBrush x:Key="LinearGradientBrush">
+        <GradientStop Color="#0033a0" Offset="0.0"/>
+        <GradientStop Color="#cfd2d3" Offset="0.5" />
+        <GradientStop Color="#00a786" Offset="0.9" />
+    </LinearGradientBrush>
+    <!--登录按钮颜色-->
+    <LinearGradientBrush x:Key="LinearGradientBrushButon">
+        <GradientStop Color="#0033a0" Offset="0.0" />
+        <GradientStop Color="#00a786" Offset="0.5" />
+    </LinearGradientBrush>
+    
+    <Style TargetType="{x:Type controls:EnhancedDataGrid}">
+        <Setter Property="AutoGenerateColumns" Value="true"/>
+        <Setter Property="EnableCNColumnName" Value="true"/>
+        <Setter Property="EnableDateTimeColumn" Value="true"/>
+        <Setter Property="EnableSymbolRegularColumn" Value="true"/>
+        <Setter Property="AutoCleanColumns" Value="true"/>
+        <Setter Property="EnableDropDownBoxColumn" Value="true"/>
+        <Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="#569de5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border CornerRadius="3"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Background="{TemplateBinding Background}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}">
+                        <TextBlock 
+                            Text="{Binding RelativeSource={RelativeSource AncestorType=Button, Mode=FindAncestor}, Path=Content}"
+                            FontSize="{TemplateBinding FontSize}"
+                            Padding="{TemplateBinding Padding}"
+                            Margin="{TemplateBinding Margin}"/>                        
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseCaptured" Value="True">
+                <Setter Property="Opacity" Value="0.8"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#91ace0"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <!--增删改查按钮的样式-->
+    <!--新增-->
+    <Brush x:Key="Add_Button_Background">#f5b482</Brush>
+    <!--查询-->
+    <Brush x:Key="Query_Button_Background">#fed961</Brush>
+    <!--修改-->
+    <Brush x:Key="Update_Button_Background">#7ddfd7</Brush>
+    <!--删除-->
+    <Brush x:Key="Delete_Button_Background">#ef949e</Brush>
+    <!--保存-->
+    <Brush x:Key="Save_Button_Background">#0070c0</Brush>
+    
+    <!-- 数学运算转换器 -->
+    <converter:MathConverter x:Key="MathConverter"/>
+</ResourceDictionary>

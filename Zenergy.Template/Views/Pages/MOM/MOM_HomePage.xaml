@@ -1,0 +1,119 @@
+<Page x:Class="Zenergy.Template.Views.Pages.MOM_HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Zenergy.Template.Views.Pages"      
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:core="clr-namespace:Zenergy.Core.Presentation.Controls;assembly=Zenergy.Core.Presentation"
+      xmlns:converter="clr-namespace:Zenergy.Core.Presentation.Converters;assembly=Zenergy.Core.Presentation"
+      mc:Ignorable="d" 
+      Title="DashboardPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Zenergy.Core.Presentation;component/Resources/Styles/MOMStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- 数学运算转换器 -->
+            <converter:MathConverter x:Key="MathConverter"/>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Margin="5,0,5,0">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <GroupBox Grid.Row="0" Header="MOM上下料">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Grid.Row="0" Text="生产工单："/>
+                    <ComboBox Grid.Column="1" Grid.Row="0" x:Name="OrderComboBox" MinWidth="100" IsEnabled="False" />
+                    <Button Grid.Column="2" Grid.Row="0" x:Name="GetOrderButton" Content="获取工单" HorizontalAlignment="Left"/>
+                    <TextBlock Grid.Column="0" Grid.Row="1" Margin="5,0" Text="当前工单："/>
+                    <TextBlock Text="000000000000000" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left"/>
+                    <Button  Grid.Column="2" Grid.Row="1"  Content="工单确定" Background="{StaticResource MOM_ExtremeEnter}"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+        <GroupBox Header="工单BOM" Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Margin="10" VerticalAlignment="Stretch">
+                <core:EnhancedDataGrid x:Name="OrderBOMGrid">
+                    <core:EnhancedDataGrid.Columns>
+                        <DataGridTextColumn Header="序号" Binding="{Binding Id}"/>
+                        <DataGridTextColumn Header="物料编码" Binding="{Binding MaterialCode}"/>
+                        <DataGridTextColumn Header="物料名称" Binding="{Binding MaterialName}"/>
+                        <DataGridTextColumn Header="理论数量" Binding="{Binding TheoreticalQuantity}"/>
+                        <DataGridTextColumn Header="单位" Binding="{Binding Unit}"/>
+                        <DataGridTextColumn Header="替代料标识" Binding="{Binding AlternativeMaterialFlag}"/>
+                        <DataGridTextColumn Header="状态" Binding="{Binding State}" />
+                        <DataGridTemplateColumn Header="操作">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="上料"   Command="{Binding DataContext.ViewModel.LoadMaterialCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" CommandParameter="{Binding}" Background="{StaticResource MOM_LodMaterial}" Width="60"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </core:EnhancedDataGrid.Columns>
+                </core:EnhancedDataGrid>
+            </ScrollViewer>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="当前上料批次">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Margin="10" VerticalAlignment="Stretch">
+                <core:EnhancedDataGrid x:Name="CurrentLoadBatchGrid">
+                    <core:EnhancedDataGrid.Columns>
+                        <DataGridTextColumn Header="序号" Binding="{Binding Id}"/>
+                        <DataGridTextColumn Header="物料编码" Binding="{Binding MaterialCode}"/>
+                        <DataGridTextColumn Header="物料名称" Binding="{Binding MaterialName}"/>
+                        <DataGridTextColumn Header="物料类型代码" Binding="{Binding MaterialTypeCode}"/>
+                        <DataGridTextColumn Header="物料标签" Binding="{Binding MaterialLabel}"/>
+                        <DataGridTextColumn Header="上料机构" Binding="{Binding LoadingMechanism}"/>
+                        <DataGridTextColumn Header="当前剩余数量" Binding="{Binding CurrentRemainingQuantity}"/>
+                        <DataGridTextColumn Header="单位" Binding="{Binding Unit}"/>
+                        <DataGridTemplateColumn Header="操作">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="下料"   Command="{Binding DataContext.ViewModel.UnLoadMaterialCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" CommandParameter="{Binding}" Background="{StaticResource MOM_UnloadMaterial}" Width="60"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </core:EnhancedDataGrid.Columns>
+                </core:EnhancedDataGrid>
+            </ScrollViewer>
+        </GroupBox>
+        <GroupBox Header="MOM心跳下发信息"  Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
+            <ui:DataGrid>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="接口名称"/>
+                    <DataGridTextColumn Header="开始调用时间"/>
+                    <DataGridTextColumn Header="耗时（ms）"/>
+                    <DataGridTextColumn Header="接口请求信息"/>
+                    <DataGridTextColumn Header="接口返回信息"/>
+                    <DataGridTextColumn Header="错误信息"/>
+                    <DataGridTextColumn Header="条码"/>
+                </DataGrid.Columns>
+            </ui:DataGrid>
+        </GroupBox>
+    </Grid>
+</Page>

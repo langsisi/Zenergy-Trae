@@ -1,0 +1,35 @@
+<Application x:Class="Zenergy.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:local="clr-namespace:Zenergy"
+             xmlns:helpers="clr-namespace:Zenergy.Core.Helpers;assembly=Zenergy.Core"
+             xmlns:t="clr-namespace:Zenergy.Template.Views.Windows;assembly=Zenergy.Template"
+             xmlns:controls="clr-namespace:Zenergy.Core.Presentation.Controls;assembly=Zenergy.Core.Presentation"
+             Exit="OnExit"
+             Startup="OnStartup">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary/>
+                <ResourceDictionary Source="/Zenergy.Core.Presentation;component/Resources/Styles/SysStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <FontFamily x:Key="iconfont">pack://application:,,,/zenergy.App;component/Resources/Fonts/#iconfont</FontFamily>
+
+            <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+            <helpers:ThemeToIndexConverter x:Key="ThemeToIndexConverter" />
+            <helpers:PaneDisplayModeToIndexConverter x:Key="PaneDisplayModeToIndexConverter" />
+            <LinearGradientBrush x:Key="LinearGradientBrush">
+                <GradientStop Color="#0033a0" Offset="0.0"/>
+                <GradientStop Color="#cfd2d3" Offset="0.5" />
+                <GradientStop Color="#00a786" Offset="0.9" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="LinearGradientBrushButon">
+                <GradientStop Color="#0033a0" Offset="0.0" />
+                <GradientStop Color="#00a786" Offset="0.5" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

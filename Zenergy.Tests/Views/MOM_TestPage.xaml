@@ -1,0 +1,97 @@
+<Page x:Class="Zenergy.Tests.Views.MOM_TestPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Zenergy.Tests.Views"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:Zenergy.Tests.ViewModels"
+      mc:Ignorable="d" Width="auto" Height="auto"
+      d:DataContext="{d:DesignInstance Type=vm:MOM_TestViewModel}"
+      Title="MOM 功能测试">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Zenergy.Core.Presentation;component/Resources/Styles/MOMStyle.xaml"/>
+                <ResourceDictionary Source="/Zenergy.Core.Presentation;component/Resources/Styles/SysStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 测试区域 -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 接口选择 -->
+            <DockPanel Grid.Row="0"  Margin="0,0,0,20">
+                <TextBlock Text="接口选择:"/>
+                <ComboBox x:Name="InterfaceComboBox" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                          ItemsSource="{Binding AvailableInterfaces}" 
+                          SelectedItem="{Binding SelectedInterface}"/>
+            </DockPanel>
+            <GroupBox Header="参数列表" Grid.Row="1">
+                <!-- 参数区域 -->
+                <StackPanel x:Name="ParametersPanel" 
+                            DataContext="{Binding SelectedInterface}" 
+                            Margin="20">
+                    <ItemsControl ItemsSource="{Binding Parameters}">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <!-- 每个项的内容 -->
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                    <TextBlock Text="{Binding Name}" Width="200"/>
+                                    <TextBox Text="{Binding Value}" 
+                                            Width="250" 
+                                            ToolTip="{Binding Description}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </GroupBox>
+
+
+            <!-- 响应结果 -->
+            <GroupBox Header="响应结果" Grid.Row="2" >
+                <ui:TextBox x:Name="ResponseTextBox" 
+                             Text="{Binding ResponseResult}" 
+                             VerticalAlignment="Stretch" 
+                             TextWrapping="Wrap" 
+                             IsReadOnly="True"/>
+            </GroupBox>
+
+            <!-- 日志信息 -->
+            <GroupBox Grid.Row="3" Header="日志信息" >
+                <ui:TextBox x:Name="LogTextBox" 
+                             Text="{Binding LogInfo}" 
+                             VerticalAlignment="Stretch" 
+                             TextWrapping="Wrap" 
+                             IsReadOnly="True" />
+            </GroupBox>
+        </Grid>
+
+        <!-- 操作按钮 -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20,20,20,20" HorizontalAlignment="Center">
+            <ui:Button Content="测试" Command="{Binding TestCommand}" IsEnabled="{Binding CanTest}" Background="CadetBlue"/>
+            <ui:Button Content="清空" Command="{Binding ClearCommand}" Background="YellowGreen"/>
+        </StackPanel>
+    </Grid>
+</Page>

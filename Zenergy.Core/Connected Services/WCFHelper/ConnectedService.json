@@ -1,0 +1,16 @@
+{
+  "ExtendedData": {
+    "inputs": [
+        "http://10.8.33.130:8007/wcfhttpservice"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, WCFHelper"
+    ],
+    "targetFramework": "net8.0",
+    "typeReuseMode": "None"
+  }
+}

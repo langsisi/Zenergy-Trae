@@ -1,0 +1,41 @@
+﻿<Window x:Class="Zenergy.Template.Views.Dialogs.MOM.MOM_LayingOffDialog"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Zenergy.Template.Views.Dialogs.MOM"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      WindowStartupLocation="CenterScreen"
+      mc:Ignorable="d"
+        Height="150"
+        Width="450"
+      Title="下料">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Zenergy.Core.Presentation;component/Resources/Styles/MOMStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Text="是否完全消耗？（完全消耗代表此卷原材料全部消耗完）"
+                   HorizontalAlignment="Center"/>
+        <Button Grid.Row="2"
+                Grid.Column="0"
+                Content="是"
+                HorizontalAlignment="Center"/>
+        <Button Grid.Row="2"
+                Grid.Column="1"
+                Content="否"
+                HorizontalAlignment="Center"/>
+    </Grid>
+</Window>

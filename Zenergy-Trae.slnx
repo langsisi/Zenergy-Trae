@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Zenergy.App/Zenergy.App.csproj" />
+  <Project Path="Zenergy.Core/Zenergy.Core.csproj" />
+  <Project Path="Zenergy.Core.Presentation/Zenergy.Core.Presentation.csproj" />
+  <Project Path="Zenergy.Entity/Zenergy.Entity.csproj" Id="f07a85b2-997c-488c-84fd-cafe33f4a8e5" />
+  <Project Path="Zenergy.Sys/Zenergy.Sys.csproj" />
+  <Project Path="Zenergy.Template/Zenergy.Template.csproj" />
+  <Project Path="Zenergy.Tests/Zenergy.Tests.csproj" Id="29eb9807-eb0b-48ea-9c5a-cc642f84df4a" />
+</Solution>
